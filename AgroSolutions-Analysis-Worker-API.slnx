@@ -1,2 +1,6 @@
 <Solution>
+  <Folder Name="/01 - App/">
+    <Project Path="src/AgroSolutions_AnalysisWorker.Domain/AgroSolutions_AnalysisWorker.Domain.csproj" />
+  </Folder>
+  <Folder Name="/03 - Items/" />
 </Solution>
