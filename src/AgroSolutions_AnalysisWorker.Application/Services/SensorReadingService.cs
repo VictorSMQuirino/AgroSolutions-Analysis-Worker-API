@@ -20,4 +20,11 @@ public class SensorReadingService : ISensorReadingService
         
         await _repository.CreateAsync(sensorReading);
     }
+
+    public async Task<ICollection<GetSensorReadingByIdDto>> GetSensorReadingsByFieldIdAsync(Guid fieldId)
+    {
+        var readings = await _repository.GetListBy(r => r.FieldId == fieldId);
+        
+        return readings.Select(r => r.ToGetByIdDto()).ToList();
+    }
 }

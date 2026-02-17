@@ -19,4 +19,11 @@ public static class SensorReadingConverter
     
     public static SensorReadingDto ToDto(this SensorDataIntegrationEvent @event) 
         => new (@event.FieldId, @event.Timestamp, @event.SoilMoisture, @event.Temperature, @event.Humidity);
+    
+    public static SensorReadingDto ToDto(this SensorReading reading) 
+        => new (reading.FieldId, reading.ReadingDateTime, reading.SoilMoisture, reading.Temperature, reading.Humidity);
+    
+    public static GetSensorReadingByIdDto ToGetByIdDto(this SensorReading reading) 
+        => new (reading.Id, reading.FieldId, reading.ReadingDateTime, reading.SoilMoisture, reading.Temperature, reading.Humidity);
+    
 }
