@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/01 - App/">
+    <Project Path="src/AgroSolutions_AnalysisWorker.API/AgroSolutions_AnalysisWorker.API.csproj" />
     <Project Path="src/AgroSolutions_AnalysisWorker.Application/AgroSolutions_AnalysisWorker.Application.csproj" />
     <Project Path="src/AgroSolutions_AnalysisWorker.Domain/AgroSolutions_AnalysisWorker.Domain.csproj" />
     <Project Path="src/AgroSolutions_AnalysisWorker.Infrastructure/AgroSolutions_AnalysisWorker.Infrastructure.csproj" />

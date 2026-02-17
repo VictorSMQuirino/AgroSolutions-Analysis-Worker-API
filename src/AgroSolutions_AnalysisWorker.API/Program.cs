@@ -1,0 +1,26 @@
+using AgroSolutions_AnalysisWorker.API.Config;
+using AgroSolutions_AnalysisWorker.Application;
+using AgroSolutions_AnalysisWorker.Infrastructure;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddApplicationServices();
+builder.Services.AddInfrastructureServices(builder.Configuration);
+
+builder.Services.ConfigureOpenTelemetry(builder.Environment.ApplicationName);
+builder.Services.ConfigureMassTransit(builder.Configuration);
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+await app.RunAsync();
