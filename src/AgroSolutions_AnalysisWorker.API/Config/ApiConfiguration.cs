@@ -1,3 +1,4 @@
+using AgroSolutions_AnalysisWorker.API.Consumers;
 using MassTransit;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
@@ -25,6 +26,8 @@ public static class ApiConfiguration
     {
         services.AddMassTransit(c =>
         {
+            c.AddConsumer<SensorDataIntegrationConsumer>();
+            
             c.UsingRabbitMq((context, cfg) =>
             {
                 cfg.Host(configuration["RabbitMQ:Host"], h =>

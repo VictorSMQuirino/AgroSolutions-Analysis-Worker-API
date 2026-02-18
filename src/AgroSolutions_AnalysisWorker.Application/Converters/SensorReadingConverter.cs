@@ -1,6 +1,6 @@
-using AgroSolutions_AnalysisWorker.Application.Events;
 using AgroSolutions_AnalysisWorker.Domain.DTO;
 using AgroSolutions_AnalysisWorker.Domain.Entities;
+using AgroSolutions.RabbitMQ.Events;
 
 namespace AgroSolutions_AnalysisWorker.Application.Converters;
 

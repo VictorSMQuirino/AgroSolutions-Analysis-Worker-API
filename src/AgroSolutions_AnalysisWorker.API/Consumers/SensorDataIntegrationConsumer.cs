@@ -1,6 +1,6 @@
 using AgroSolutions_AnalysisWorker.Application.Converters;
-using AgroSolutions_AnalysisWorker.Application.Events;
 using AgroSolutions_AnalysisWorker.Domain.Interfaces.Services;
+using AgroSolutions.RabbitMQ.Events;
 using MassTransit;
 
 namespace AgroSolutions_AnalysisWorker.API.Consumers;
