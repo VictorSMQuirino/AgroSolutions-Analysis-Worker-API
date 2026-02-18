@@ -5,5 +5,11 @@
     <Project Path="src/AgroSolutions_AnalysisWorker.Domain/AgroSolutions_AnalysisWorker.Domain.csproj" />
     <Project Path="src/AgroSolutions_AnalysisWorker.Infrastructure/AgroSolutions_AnalysisWorker.Infrastructure.csproj" />
   </Folder>
-  <Folder Name="/03 - Items/" />
+  <Folder Name="/02 - Tests/">
+    <Project Path="tests/AgroSolutions_AnalysisWorker.Tests/AgroSolutions_AnalysisWorker.Tests.csproj" />
+  </Folder>
+  <Folder Name="/03 - Items/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
 </Solution>
