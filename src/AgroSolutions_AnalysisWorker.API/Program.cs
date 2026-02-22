@@ -31,4 +31,6 @@ app.MapSensorReadingEndpoints();
 
 app.UseHttpsRedirection();
 
+app.MapAnalysisEndpoints();
+
 await app.RunAsync();

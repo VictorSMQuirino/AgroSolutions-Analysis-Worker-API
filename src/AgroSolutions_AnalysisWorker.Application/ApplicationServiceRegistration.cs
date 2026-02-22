@@ -9,7 +9,8 @@ public static class ApplicationServiceRegistration
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
         services.AddScoped<ISensorReadingService, SensorReadingService>();
-
+        services.AddScoped<IAnalysisService, AnalysisService>();
+            
         return services;
     }
 }

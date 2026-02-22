@@ -18,9 +18,9 @@ public class SensorDataIntegrationConsumer : IConsumer<SensorDataIntegrationEven
 
     public async Task Consume(ConsumeContext<SensorDataIntegrationEvent> context)
     {
-        _logger.LogInformation("Consuming SensorDataIntegrationEvent for FieldId: {FieldId} at Timestamp: {Timestamp}", context.Message.FieldId, context.Message.Timestamp);
-
         var eventMessage = context.Message;
+        _logger.LogInformation("Consuming SensorDataIntegrationEvent for FieldId: {FieldId} at Timestamp: {Timestamp}", eventMessage.FieldId, eventMessage.Timestamp);
+
         var dto = eventMessage.ToDto();
 
         await _readingService.SaveSensorReadingAsync(dto);

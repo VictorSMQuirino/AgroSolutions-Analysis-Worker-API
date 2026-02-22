@@ -10,7 +10,7 @@ namespace AgroSolutions_AnalysisWorker.Infrastructure.Repositories;
 public class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
 {
     private readonly AgroSolutionsAnalysisWorkerDbContext _context;
-    private readonly DbSet<T> _dbSet;
+    protected readonly DbSet<T> _dbSet;
 
     public BaseRepository(AgroSolutionsAnalysisWorkerDbContext context)
     {
