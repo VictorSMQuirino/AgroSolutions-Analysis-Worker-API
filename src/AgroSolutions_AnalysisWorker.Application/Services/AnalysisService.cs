@@ -1,4 +1,6 @@
 using AgroSolutions_AnalysisWorker.Domain.DTO;
+using AgroSolutions_AnalysisWorker.Domain.Entities;
+using AgroSolutions_AnalysisWorker.Domain.Exceptions;
 using AgroSolutions_AnalysisWorker.Domain.Interfaces.Repositories;
 using AgroSolutions_AnalysisWorker.Domain.Interfaces.Services;
 
@@ -15,6 +17,9 @@ public class AnalysisService : IAnalysisService
 
     public async Task<FieldCurrentStatus> GetFieldCurrentStatusAsync(Guid fieldId, int sinceHours)
     {
+        if (!await _sensorReadingRepository.ExistsBy(sr => sr.FieldId == fieldId))
+            throw new NotFoundException(nameof(SensorReading), fieldId);
+        
         var recentReadings = await _sensorReadingRepository.GetSensorReadingsSinceAsync(fieldId, sinceHours);
 
         if (recentReadings.Count == 0)
