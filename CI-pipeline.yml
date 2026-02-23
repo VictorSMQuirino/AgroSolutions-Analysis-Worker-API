@@ -39,7 +39,7 @@ stages:
             displayName: 'Build project'
             inputs:
               command: build
-              projects: '**/*.sln*'
+              projects: '**/*.csproj'
               arguments: '--configuration $(buildConfiguration)'
 
   - stage: Test
