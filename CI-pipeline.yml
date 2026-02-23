@@ -33,13 +33,13 @@ stages:
             displayName: 'Restore dependencies'
             inputs:
               command: restore
-              projects: '**/*.sln'
+              projects: '**/*.sln*'
 
           - task: DotNetCoreCLI@2
             displayName: 'Build project'
             inputs:
               command: build
-              projects: '**/*.sln'
+              projects: '**/*.sln*'
               arguments: '--configuration $(buildConfiguration)'
 
   - stage: Test
