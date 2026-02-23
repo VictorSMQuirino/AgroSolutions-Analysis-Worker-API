@@ -33,7 +33,7 @@ stages:
             displayName: 'Restore dependencies'
             inputs:
               command: restore
-              projects: '**/*.sln*'
+              projects: '**/*.csproj*'
 
           - task: DotNetCoreCLI@2
             displayName: 'Build project'
