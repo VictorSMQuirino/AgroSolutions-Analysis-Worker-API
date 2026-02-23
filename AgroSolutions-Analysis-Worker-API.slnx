@@ -10,6 +10,7 @@
   </Folder>
   <Folder Name="/03 - Items/">
     <File Path=".gitignore" />
+    <File Path="CI-pipeline.yml" />
     <File Path="README.md" />
   </Folder>
 </Solution>
