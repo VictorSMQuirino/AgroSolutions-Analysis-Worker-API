@@ -52,4 +52,26 @@ public class AnalysisService : IAnalysisService
         
         return new FieldCurrentStatus(fieldId, statusMessages);
     }
+
+    public async Task<FieldHistoryResultDto> GetHistoricalReadingsAsync(Guid fieldId, int hours)
+    {
+        if (hours is < 1 or > 168)
+            throw new DomainException("Hours must be between 1 and 168 (7 days).");
+        
+        var since = DateTime.UtcNow.AddHours(-hours);
+        
+        var readings = await _sensorReadingRepository.GetSensorReadingsSinceAsync(fieldId, hours);
+
+        var chartData = readings
+            .OrderBy(r => r.ReadingDateTime)
+            .Select(r => new HistoricalReadingDto(
+                hours <= 24 ? r.ReadingDateTime.ToString("HH:mm") : r.ReadingDateTime.ToString("dd/MM HH:mm"),
+                Math.Round(r.SoilMoisture, 1),
+                Math.Round(r.Temperature, 1),
+                Math.Round(r.Humidity, 1)
+            ))
+            .ToList();
+        
+        return new FieldHistoryResultDto(fieldId, hours, chartData);
+    }
 }
