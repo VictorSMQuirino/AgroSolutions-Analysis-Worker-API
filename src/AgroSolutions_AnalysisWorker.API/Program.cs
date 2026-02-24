@@ -36,4 +36,6 @@ app.UseHttpsRedirection();
 
 app.MapAnalysisEndpoints();
 
+app.MapPrometheusScrapingEndpoint();
+
 await app.RunAsync();
