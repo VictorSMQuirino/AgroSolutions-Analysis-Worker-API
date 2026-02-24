@@ -55,6 +55,9 @@ public class AnalysisService : IAnalysisService
 
     public async Task<FieldHistoryResultDto> GetHistoricalReadingsAsync(Guid fieldId, int hours)
     {
+        if (!await _sensorReadingRepository.ExistsBy(sr => sr.FieldId == fieldId))
+            throw new NotFoundException(nameof(SensorReading), fieldId);
+        
         if (hours is < 1 or > 168)
             throw new DomainException("Hours must be between 1 and 168 (7 days).");
         

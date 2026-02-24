@@ -33,7 +33,24 @@ public class AnalysisServiceGetTests : AnalysisServiceTests
         return (fieldId, sensorReadings, expectedStatus);
     }
     
-    private void RepositoryMockForGetFieldCurrentStatus(ICollection<SensorReading> sensorReadings, bool fieldExists = true)
+    private (Guid, ICollection<SensorReading>, FieldHistoryResultDto) ArrangeSetupForGetHistoricalReadings(int hours)
+    {
+        var fieldId = Guid.NewGuid();
+        var sensorReadings = _serviceFixture.GetValidSensorReadingsList();
+        var charData = sensorReadings
+            .OrderBy(r => r.ReadingDateTime)
+            .Select(r => new HistoricalReadingDto(
+                hours <= 24 ? r.ReadingDateTime.ToString("HH:mm") : r.ReadingDateTime.ToString("dd/MM HH:mm"),
+                Math.Round(r.SoilMoisture, 1),
+                Math.Round(r.Temperature, 1),
+                Math.Round(r.Humidity, 1)
+            ))
+            .ToList();
+
+        return (fieldId, sensorReadings, new FieldHistoryResultDto(fieldId, hours, charData));
+    }
+    
+    private void RepositoryMock(ICollection<SensorReading> sensorReadings, bool fieldExists = true)
     {
         _sensorReadingRepositoryMock
             .Setup(r => r.ExistsBy(It.IsAny<Expression<Func<SensorReading, bool>>>()))
@@ -43,7 +60,7 @@ public class AnalysisServiceGetTests : AnalysisServiceTests
             .ReturnsAsync(sensorReadings);
     }
 
-    private void OnValidationAssertForGetFieldCurrentStatus(Func<Times> timesGetReadings)
+    private void OnValidationAssert(Func<Times> timesGetReadings)
     {
         _sensorReadingRepositoryMock
             .Verify(r => r.ExistsBy(It.IsAny<Expression<Func<SensorReading, bool>>>()),
@@ -59,14 +76,14 @@ public class AnalysisServiceGetTests : AnalysisServiceTests
         // Arrange
         var (fieldId, sensorReadings, expectedStatus) = ArrangeSetupForGetFieldCurrentStatus(["Normal"]);
         
-        RepositoryMockForGetFieldCurrentStatus(sensorReadings);
+        RepositoryMock(sensorReadings);
         
         // Act
         var result = await _service.GetFieldCurrentStatusAsync(fieldId, 12);
         
         // Assert
         result.Should().BeEquivalentTo(expectedStatus);
-        OnValidationAssertForGetFieldCurrentStatus(Times.Once);
+        OnValidationAssert(Times.Once);
     }
 
     [Fact]
@@ -74,14 +91,14 @@ public class AnalysisServiceGetTests : AnalysisServiceTests
     {
         //Arrange
         var (fieldId, _, expectedStatus) = ArrangeSetupForGetFieldCurrentStatus(["No recent data"]);
-        RepositoryMockForGetFieldCurrentStatus([]);
+        RepositoryMock([]);
         
         //Act
         var result = await _service.GetFieldCurrentStatusAsync(fieldId, 12);
         
         //Assert
         result.Should().BeEquivalentTo(expectedStatus);
-        OnValidationAssertForGetFieldCurrentStatus(Times.Once);
+        OnValidationAssert(Times.Once);
     }
 
     [Fact]
@@ -89,14 +106,14 @@ public class AnalysisServiceGetTests : AnalysisServiceTests
     {
         //Arrange
         var (fieldId, _, _) = ArrangeSetupForGetFieldCurrentStatus(["Normal"], fieldExists: false);
-        RepositoryMockForGetFieldCurrentStatus([], fieldExists: false);
+        RepositoryMock([], fieldExists: false);
 
         //Act
         var act = async () => await _service.GetFieldCurrentStatusAsync(fieldId, 12);
 
         //Assert
         await act.Should().ThrowAsync<NotFoundException>();
-        OnValidationAssertForGetFieldCurrentStatus(Times.Never);
+        OnValidationAssert(Times.Never);
     }
     
     [Theory]
@@ -107,13 +124,62 @@ public class AnalysisServiceGetTests : AnalysisServiceTests
         // Arrange
         var (fieldId, sensorReadings, expectedStatus) = ArrangeSetupForGetFieldCurrentStatusWithWarningStatus(lowMoisture);
         
-        RepositoryMockForGetFieldCurrentStatus(sensorReadings);
+        RepositoryMock(sensorReadings);
         
         // Act
         var result = await _service.GetFieldCurrentStatusAsync(fieldId, 12);
         
         // Assert
         result.Should().BeEquivalentTo(expectedStatus);
-        OnValidationAssertForGetFieldCurrentStatus(Times.Once);
+        OnValidationAssert(Times.Once);
+    }
+
+    [Fact]
+    public async Task ValidParameters_GetHistoricalReadingAsync_MustReturHistoric()
+    {
+        //Arrange
+        const int hours = 12;
+        var (fieldId, sensorReadings, expectedResult) = ArrangeSetupForGetHistoricalReadings(hours);
+        
+        RepositoryMock(sensorReadings);
+
+        //Act
+        var result = await _service.GetHistoricalReadingsAsync(fieldId, hours);
+
+        //Assert
+        result.Should().BeEquivalentTo(expectedResult);
+        OnValidationAssert(Times.Once);
+    }
+
+    [Fact]
+    public async Task NonExistingField_GetHistoricalReadingAsync_ThrowsNotFoundException()
+    {
+        //Arrange
+        const int hours = 12;
+
+        RepositoryMock(null, false);
+        
+        //Act
+        var act = async () => await _service.GetHistoricalReadingsAsync(Guid.NewGuid(), hours);
+
+        //Assert
+        await act.Should().ThrowAsync<NotFoundException>();
+        OnValidationAssert(Times.Never);
+    }
+
+    [Fact]
+    public async Task InvalidHours_GetHistoricalReadingAsync_ThrowsDomainException()
+    {
+        //Arrange
+        const int hours = 0;
+        
+        RepositoryMock(null);
+        
+        //Act
+        var act = async  () => await _service.GetHistoricalReadingsAsync(Guid.NewGuid(), hours);
+        
+        //Assert
+        await  act.Should().ThrowAsync<DomainException>();
+        OnValidationAssert(Times.Never);
     }
 }
