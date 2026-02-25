@@ -22,6 +22,8 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 
+await SeedConfig.EnsureMigrationsAplied(app.Services);
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
