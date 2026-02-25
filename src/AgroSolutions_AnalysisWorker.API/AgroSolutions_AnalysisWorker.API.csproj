@@ -5,6 +5,7 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <UserSecretsId>ca0786ac-95c0-4350-8579-a925e7f53f1c</UserSecretsId>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     </PropertyGroup>
 
     <ItemGroup>
@@ -23,6 +24,12 @@
     <ItemGroup>
       <ProjectReference Include="..\AgroSolutions_AnalysisWorker.Application\AgroSolutions_AnalysisWorker.Application.csproj" />
       <ProjectReference Include="..\AgroSolutions_AnalysisWorker.Infrastructure\AgroSolutions_AnalysisWorker.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="..\..\.dockerignore">
+        <Link>.dockerignore</Link>
+      </Content>
     </ItemGroup>
 
 </Project>

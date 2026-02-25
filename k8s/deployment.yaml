@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agrosolutions-analysisworker-api
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agrosolutions-analysisworker-api
+  template:
+    metadata:
+      labels:
+        app: agrosolutions-analysisworker-api
+    spec:
+      containers:
+        - name: agrosolutions-analysisworker-api
+          image: agrosolutions-analysisworker-api:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: agrosolutions-analysisworker-api-config
+            - secretRef:
+                name: agrosolutions-analysisworker-api-secrets
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "128Mi"
+            limits:
+              cpu: "100m"
+              memory: "256Mi"

@@ -13,4 +13,13 @@
     <File Path="CI-pipeline.yml" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/03 - Items/k8s/">
+    <File Path="k8s/configMap.yaml" />
+    <File Path="k8s/deployment.yaml" />
+    <File Path="k8s/hpa.yaml" />
+    <File Path="k8s/kustomization.yaml" />
+    <File Path="k8s/secrets.example.yaml" />
+    <File Path="k8s/secrets.yaml" />
+    <File Path="k8s/service.yaml" />
+  </Folder>
 </Solution>
