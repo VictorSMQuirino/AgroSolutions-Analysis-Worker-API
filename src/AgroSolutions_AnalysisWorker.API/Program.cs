@@ -15,6 +15,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 
+builder.Services.ConfigureCors();
 builder.Services.ConfigureOpenTelemetry(builder.Environment.ApplicationName);
 builder.Services.ConfigureMassTransit(builder.Configuration);
 
@@ -31,6 +32,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseMiddleware<LoggingMiddleware>();
+
+app.UseCors("CorsPolicy");
 
 app.MapSensorReadingEndpoints();
 
