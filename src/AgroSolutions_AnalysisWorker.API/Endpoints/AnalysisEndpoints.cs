@@ -24,7 +24,7 @@ public static class AnalysisEndpoints
 
                 var response = history.ToResponse();
                 
-                return Results.Ok(history);
+                return Results.Ok(response);
             })
             .Produces<FieldHistoryResultResponse>(StatusCodes.Status200OK)
             .Produces<ErrorResponse>(StatusCodes.Status400BadRequest);
